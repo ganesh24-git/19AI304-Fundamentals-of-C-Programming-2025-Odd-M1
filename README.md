@@ -26,7 +26,58 @@ To build a C program that prints integer, float,character, and string literals o
 ### Step 4: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int decimalLit = 42;
+    int octalLit = 052;
+    int hexLit = 0x2A;
+
+    float floatLit = 3.14f;
+    double expLit = 2.5e3;
+
+    char charLit = 'A';
+    char escapeLit = '\n';
+
+    char stringLit[] = "Hello, C!";
+
+    printf("--- Integer Literals ---\n");
+    printf("Decimal: %d\n", decimalLit);
+    printf("Octal (052 in decimal): %d\n", octalLit);
+    printf("Hexadecimal (0x2A in decimal): %d\n\n", hexLit);
+
+    printf("--- Floating-Point Literals ---\n");
+    printf("Standard Float: %.2f\n", floatLit);
+    printf("Exponential Double: %.1f\n\n", expLit);
+
+    printf("--- Character Literals ---\n");
+    printf("Character: %c\n", charLit);
+    printf("Escape Sequence (Newline applied here):%cNext line!\n\n", escapeLit);
+
+    printf("--- String Literal ---\n");
+    printf("String: %s\n", stringLit);
+
+    return 0;
+}
+
 # Output:
+--- Integer Literals ---
+Decimal: 42
+Octal (052 in decimal): 42
+Hexadecimal (0x2A in decimal): 42
+
+--- Floating-Point Literals ---
+Standard Float: 3.14
+Exponential Double: 2500.0
+
+--- Character Literals ---
+Character: A
+Escape Sequence (Newline applied here):
+Next line!
+
+--- String Literal ---
+String: Hello, C!
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -57,7 +108,23 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 6:  
   Stop
 # Program:
+#include <stdio.h>
+
+#define PI 3.14159
+
+int main() {
+    const int MAX_VALUE = 100;
+
+    printf("Macro Constant (PI): %.5f\n", PI);
+    printf("Constant Variable (MAX_VALUE): %d\n", MAX_VALUE);
+
+    return 0;
+}
+
 # Output:
+Macro Constant (PI): 3.14159
+Constant Variable (MAX_VALUE): 100
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -81,7 +148,28 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 5:    
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int integerVar = 25;
+    float floatVar = 12.34f;
+    double doubleVar = 123.456789;
+    char charVar = 'C';
+
+    printf("Integer value: %d\n", integerVar);
+    printf("Float value: %.2f\n", floatVar);
+    printf("Double value: %.6lf\n", doubleVar);
+    printf("Character value: %c\n", charVar);
+
+    return 0;
+}
+
 # Output:
+Integer value: 25
+Float value: 12.34
+Double value: 123.456789
+Character value: C
+
 # Result: 
 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd
@@ -120,7 +208,57 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int a, b;
+
+    printf("Enter two integers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("\n--- Arithmetic Operations ---\n");
+    printf("Addition (%d + %d) = %d\n", a, b, a + b);
+    printf("Subtraction (%d - %d) = %d\n", a, b, a - b);
+    printf("Multiplication (%d * %d) = %d\n", a, b, a * b);
+
+    if (b != 0) {
+        printf("Division (%d / %d) = %d\n", a, b, a / b);
+        printf("Remainder (%d %% %d) = %d\n", a, b, a % b);
+    } else {
+        printf("Division and Remainder: Undefined (division by zero)\n");
+    }
+
+    printf("\n--- Bitwise Operations ---\n");
+    printf("Bitwise AND (%d & %d) = %d\n", a, b, a & b);
+    printf("Bitwise OR (%d | %d) = %d\n", a, b, a | b);
+    printf("Bitwise XOR (%d ^ %d) = %d\n", a, b, a ^ b);
+    printf("Left Shift (%d << 1) = %d\n", a, a << 1);
+    printf("Right Shift (%d >> 1) = %d\n", a, a >> 1);
+    printf("Bitwise NOT (~%d) = %d\n", a, ~a);
+    printf("Bitwise NOT (~%d) = %d\n", b, ~b);
+
+    return 0;
+}
+
 # Output:
+Enter two integers: 10 3
+
+--- Arithmetic Operations ---
+Addition (10 + 3) = 13
+Subtraction (10 - 3) = 7
+Multiplication (10 * 3) = 30
+Division (10 / 3) = 3
+Remainder (10 % 3) = 1
+
+--- Bitwise Operations ---
+Bitwise AND (10 & 3) = 2
+Bitwise OR (10 | 3) = 11
+Bitwise XOR (10 ^ 3) = 9
+Left Shift (10 << 1) = 20
+Right Shift (10 >> 1) = 5
+Bitwise NOT (~10) = -11
+Bitwise NOT (~3) = -4
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -165,7 +303,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    char ch;
+
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+
+    (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' ||
+     ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U')
+        ? printf("%c is a Vowel\n", ch)
+        : ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))
+            ? printf("%c is a Consonant\n", ch)
+            : (ch >= '0' && ch <= '9')
+                ? printf("%c is a Digit\n", ch)
+                : printf("%c is a Special Symbol\n", ch);
+
+    return 0;
+}
+
 # Output:
+Enter a character: E
+E is a Vowel
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
